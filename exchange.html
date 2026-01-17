@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exchange Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background-color: #1976d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .exchange-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .exchange-container h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #388e3c;
+        }
+
+        .cancel-btn {
+            background-color: #f44336;
+            margin-right: 10px;
+        }
+
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Exchange Order</h1>
+</header>
+
+<div class="exchange-container">
+    <h2>Exchange Request</h2>
+    <form id="exchangeForm">
+        <!-- Order ID -->
+        <div class="form-group">
+            <label for="orderID">Order ID:</label>
+            <input type="text" id="orderID" name="orderID" required placeholder="Enter your Order ID">
+        </div>
+
+        <!-- Reason for Exchange -->
+        <div class="form-group">
+            <label for="reason">Reason for Exchange:</label>
+            <textarea id="reason" name="reason" required placeholder="Explain why you want to exchange this item"></textarea>
+        </div>
+
+        <!-- Exchange Product -->
+        <div class="form-group">
+            <label for="exchangeProduct">Select New Product (Optional):</label>
+            <select id="exchangeProduct" name="exchangeProduct">
+                <option value="">Select a product...</option>
+                <option value="Watch">Watch</option>
+                <option value="T-Shirt">T-Shirt</option>
+                <option value="Shoes">Shoes</option>
+                <!-- Add more product options here -->
+            </select>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-container">
+            <!-- Cancel Button: Redirect to another page -->
+            <a href="exchange succsful.html" class="btn cancel-btn">Submit exchange</a>
+            <!-- Submit Button: Submit Form -->
+            <button type="submit" class="btn">Cancel</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("exchangeForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent default form submission
+
+        const orderID = document.getElementById("orderID").value.trim();
+        const reason = document.getElementById("reason").value.trim();
+        const exchangeProduct = document.getElementById("exchangeProduct").value;
+
+        // Validation (ensure all required fields are filled)
+        if (!orderID || !reason) {
+            alert("Please fill out all required fields before submitting.");
+            return;
+        }
+
+        // Redirect to the success page upon form submission
+        window.location.href = "exchange-success.html"; // Change this to your desired success page
+    });
+</script>
+
+</body>
+</html>

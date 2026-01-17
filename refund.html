@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Refund Order</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background-color: #1976d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .refund-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .refund-container h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 100px;
+            resize: none;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #388e3c;
+        }
+
+        .cancel-btn {
+            background-color: #f44336;
+            margin-right: 10px;
+        }
+
+        .cancel-btn:hover {
+            background-color: #d32f2f;
+        }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Refund Order</h1>
+</header>
+
+<div class="refund-container">
+    <h2>Refund Request</h2>
+    <form id="refundForm">
+        <!-- Order ID -->
+        <div class="form-group">
+            <label for="orderID">Order ID:</label>
+            <input type="text" id="orderID" name="orderID" required placeholder="Enter your Order ID">
+        </div>
+
+        <!-- Reason for Refund -->
+        <div class="form-group">
+            <label for="reason">Reason for Refund:</label>
+            <textarea id="reason" name="reason" required placeholder="Explain why you want to request a refund"></textarea>
+        </div>
+
+        <!-- Attach Proof of Refund (Optional) -->
+        <div class="form-group">
+            <label for="proof">Upload Proof (Optional):</label>
+            <input type="file" id="proof" name="proof" accept=".jpg,.jpeg,.png,.pdf">
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-container">
+            <a href="refund request.html" class="btn cancel-btn">Cancel</a>
+            <button type="submit" class="btn">Submit Refund Request</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById("refundForm").addEventListener("submit", function (e) {
+        e.preventDefault(); // Prevent default form submission
+
+        const orderID = document.getElementById("orderID").value.trim();
+        const reason = document.getElementById("reason").value.trim();
+        const proof = document.getElementById("proof").files[0];
+
+        // Validation (ensure required fields are filled)
+        if (!orderID || !reason) {
+            alert("Please fill out all required fields before submitting.");
+            return;
+        }
+
+        // Optionally: Handle file upload here (for demonstration, it's not implemented)
+
+        // Redirect to the success page upon form submission
+        window.location.href = "refund-success.html"; // Change this to your desired success page
+    });
+</script>
+
+</body>
+</html>

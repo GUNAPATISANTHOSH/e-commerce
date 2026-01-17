@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gadget Price Comparison</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #dbeafe, #e0f2fe);
+      color: #1e293b;
+      margin: 0;
+      padding: 2rem;
+    }
+
+    h1 {
+      text-align: center;
+      color: #1e40af;
+      font-size: 2.5rem;
+    }
+
+    .description {
+      text-align: center;
+      max-width: 700px;
+      margin: 1rem auto 2rem auto;
+      font-size: 1.1rem;
+      color: #334155;
+    }
+
+    .search-container {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    input[type="text"] {
+      padding: 0.5rem 1rem;
+      width: 300px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      margin-left: 1rem;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #1e40af;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      margin: 1rem auto;
+      padding: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      border-radius: 12px;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card h3 {
+      margin-top: 0;
+      color: #1e3a8a;
+    }
+
+    .product-card p {
+      margin: 0.4rem 0;
+    }
+
+    .highlight {
+      font-weight: bold;
+      color: #dc2626;
+    }
+  </style>
+</head>
+<body>
+  <h1>Gadget Price Comparison</h1>
+  <div class="description">
+    Search for gadgets like phones, cameras, or laptops and compare their prices across Amazon, Flipkart, and Reliance.
+  </div>
+
+  <div class="search-container">
+    <input type="text" id="searchInput" placeholder="Search for gadgets..." />
+    <button onclick="searchProduct()">Search</button>
+  </div>
+
+  <div id="results"></div>
+
+  <script>
+    const products = [
+      {
+        name: "Canon EOS 1500D",
+        type: "camera",
+        description: "DSLR camera with 24.1MP sensor and Wi-Fi",
+        amazon: 34999,
+        flipkart: 33999,
+        reliance: 35499
+      },
+      {
+        name: "Nikon D5600",
+        type: "camera",
+        description: "DSLR with full HD video recording",
+        amazon: 42999,
+        flipkart: 41999,
+        reliance: 43999
+      },
+      {
+        name: "iPhone 14",
+        type: "phone",
+        description: "Apple's flagship smartphone with A15 chip",
+        amazon: 79999,
+        flipkart: 78500,
+        reliance: 80999
+      },
+      {
+        name: "Redmi Note 13",
+        type: "phone",
+        description: "Budget phone with long-lasting battery",
+        amazon: 14999,
+        flipkart: 14999,
+        reliance: 13999
+      }
+      // Add more here as needed
+    ];
+
+    function searchProduct() {
+      const input = document.getElementById("searchInput").value.toLowerCase();
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = "";
+
+      const filtered = products.filter(product =>
+        product.name.toLowerCase().includes(input) ||
+        product.type.toLowerCase().includes(input)
+      );
+
+      filtered.forEach(product => {
+        const bestPrice = Math.min(product.amazon, product.flipkart, product.reliance);
+        const card = document.createElement("div");
+        card.className = "product-card";
+        card.innerHTML = `
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <p>Amazon: <span class="${product.amazon === bestPrice ? 'highlight' : ''}">₹${product.amazon}</span></p>
+          <p>Flipkart: <span class="${product.flipkart === bestPrice ? 'highlight' : ''}">₹${product.flipkart}</span></p>
+          <p>Reliance: <span class="${product.reliance === bestPrice ? 'highlight' : ''}">₹${product.reliance}</span></p>
+        `;
+        resultsDiv.appendChild(card);
+      });
+
+      if (filtered.length === 0) {
+        resultsDiv.innerHTML = "<p style='text-align:center'>No products found.</p>";
+      }
+    }
+  </script>
+</body>
+</html>

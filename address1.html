@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Delivery Address</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+
+        header {
+            background-color: #1976d2;
+            color: white;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            font-size: 18px;
+            margin: 0;
+            padding-left: 10px;
+        }
+
+        header .icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 10px;
+        }
+
+        header .icons span {
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        form {
+            max-width: 600px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        form label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        form input, form select, form button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        form button {
+            background-color: #ff5722;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: #e64a19;
+        }
+
+        .location-btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .location-btn button {
+            width: 48%;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        .location-btn button:hover {
+            background-color: #1565c0;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Add Delivery Address</h1>
+    <div class="icons">
+        <span>&#x1F50D;</span>
+        <span>&#x1F6D2;</span>
+    </div>
+</header>
+
+<!-- Set the action attribute to the URL of the next page -->
+<form action="order summary.html" method="post">
+    <label for="full-name">Full Name (Required)*</label>
+    <input type="text" id="full-name" placeholder="Enter your full name" required>
+
+    <label for="phone-number">Phone Number (Required)*</label>
+    <input type="tel" id="phone-number" placeholder="Enter your phone number" required>
+   
+    <label for="pincode">Pincode (Required)*</label>
+    <div class="location-btn">
+        <input type="text" id="pincode" placeholder="Enter pincode" required>
+        <button type="button">Use my location</button>
+    </div>
+
+    <label for="state">State (Required)*</label>
+    <input type="text" id="state" placeholder="Enter your state" required>
+
+    <label for="city">City (Required)*</label>
+    <input type="text" id="city" placeholder="Enter your city" required>
+
+    <label for="house-number">House No., Building Name (Required)*</label>
+    <input type="text" id="house-number" placeholder="Enter house/building name" required>
+
+    <label for="road-area">Road Name, Area, Colony (Required)*</label>
+    <input type="text" id="road-area" placeholder="Enter road name/area" required>
+
+    <button type="submit">Save Address</button>
+   
+</form>
+
+</body>
+</html>

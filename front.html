@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ElectroGadgets - Your Gadget Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: rgba(0, 0, 0, 0.6);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      color: #ff6600;
+      letter-spacing: 1px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 10px 20px;
+      border: 2px solid #ff6600;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar a:hover {
+      background: #ff6600;
+      color: white;
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 150px 80px 80px 80px;
+    }
+
+    .hero-text {
+      max-width: 50%;
+    }
+
+    .hero-text h1 {
+      font-size: 50px;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+      color: #ccc;
+    }
+
+    .hero-text button {
+      padding: 14px 30px;
+      font-size: 18px;
+      border: none;
+      background: #ff6600;
+      color: white;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .hero-text button:hover {
+      background: #e65c00;
+    }
+
+    .hero-image img {
+      width: 500px;
+      max-width: 90%;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    /* Product Gallery */
+    .gallery {
+      padding: 50px 80px;
+      text-align: center;
+      background-color: #1a1a1a;
+    }
+
+    .gallery h2 {
+      font-size: 32px;
+      color: #ff6600;
+      margin-bottom: 40px;
+    }
+
+    .gallery-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .gallery-item {
+      background: #2e2e2e;
+      padding: 20px;
+      border-radius: 20px;
+      width: 250px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .gallery-item p {
+      font-size: 16px;
+      color: #fff;
+    }
+
+    .gallery-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 130px 30px 30px 30px;
+      }
+
+      .hero-text {
+        max-width: 100%;
+      }
+
+      .hero-image {
+        margin-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <div class="navbar">
+    <div class="logo">ElectroGadgets</div>
+    <a href="login.html">Login</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Discover the Latest Electronic Gadgets</h1>
+      <p>Upgrade your lifestyle with cutting-edge smartphones, smartwatches, laptops, and accessories. Find the best deals on the most powerful tech today!</p>
+      <button>Shop Now</button>
+    </div>
+    <div class="hero-image">
+      <img src="front.jpg" alt="Gadget Showcase">
+    </div>
+  </section>
+
+  <!-- Product Gallery Section -->
+  <section class="gallery">
+    <h2>Trending Gadgets 🔥</h2>
+    <div class="gallery-container">
+      <div class="gallery-item">
+        <img src="front.jpg" alt="Product 1">
+        <p>Smartphone Pro Max</p>
+      </div>
+      <div class="gallery-item">
+        <img src="front.jpg" alt="Product 2">
+        <p>Wireless Headphones</p>
+      </div>
+      <div class="gallery-item">
+        <img src="front.jpg" alt="Product 3">
+        <p>Smartwatch X Series</p>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // prevent actual form submission
+
+      // Optional: You can add validation here if needed
+
+      // Redirect to the welcome page
+      window.location.href = "homepage.html";
+    });
+  </script>
+
+</body>
+</html>

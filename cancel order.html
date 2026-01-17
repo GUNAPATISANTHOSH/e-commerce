@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Cancelled</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .crossmark {
+            display: inline-block;
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+            background-color: #f44336;
+            position: relative;
+            margin: 0 auto 20px auto;
+        }
+
+        .crossmark:before, .crossmark:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 5px;
+            background-color: white;
+            top: 37px;
+            left: 15px;
+            transform: rotate(45deg);
+        }
+
+        .crossmark:after {
+            transform: rotate(-45deg);
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .order-details {
+            font-size: 14px;
+            color: #555;
+            text-align: left;
+            margin: 20px auto;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f8f8;
+            width: 80%;
+        }
+
+        .order-details span {
+            font-weight: bold;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #1976d2;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background-color: #145ca3;
+        }
+
+        .retry-btn {
+            background-color: #4caf50;
+        }
+
+        .retry-btn:hover {
+            background-color: #388e3c;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="crossmark"></div>
+    <div class="title">Payment Cancelled</div>
+    <div class="message">Your payment was not completed. Please try again or contact support if you need assistance.</div>
+    
+    <div class="order-details">
+        <p><span>Order ID:</span> #12345678</p>
+        <p><span>Total Amount:</span> $95.20</p>
+    </div>
+
+    <div class="btn-container">
+        <a href="payment.html" class="btn retry-btn">Retry Payment</a>
+        <a href="dashboard.html" class="btn">Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

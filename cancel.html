@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+        }
+
+        header {
+            background-color: #1976d2;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .order-summary {
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-summary h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .product {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product img {
+            max-width: 80px;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .product-details {
+            flex-grow: 1;
+        }
+
+        .product-details h3 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .product-details p {
+            margin: 5px 0;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .product-price {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .summary-total {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .summary-total h3 {
+            font-size: 20px;
+            color: #333;
+        }
+
+        .summary-total p {
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .summary-total .total-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .btn-container {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #388e3c;
+        }
+
+        .back-btn {
+            background-color: #f44336;
+            margin-right: 10px;
+        }
+
+        .back-btn:hover {
+            background-color: #d32f2f;
+        }
+
+        .cancel-btn {
+            background-color: #9e9e9e;
+            margin-left: 10px;
+        }
+
+        .cancel-btn:hover {
+            background-color: #757575;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Order Summary</h1>
+</header>
+
+<div class="order-summary">
+    <h2>Your Order</h2>
+
+    <div class="product">
+        <img src="watch1.jpg" alt="Product Image">
+        <div class="product-details">
+            <h3>Timex</h3>
+            <p>Quantity: 1</p>
+            <p>Color: Silver</p>
+        </div>
+        <div class="product-price">$90.00</div>
+    </div>
+
+    <!-- Total Summary -->
+    <div class="summary-total">
+        <p>Subtotal: $90.00</p>
+        <p>Tax: $5.20</p>
+        <h3>Total: <span class="total-price">$95.20</span></h3>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-container">
+        <a href="cart.html" class="btn back-btn">Back to Cart</a>
+        
+        <a href="cancel order.html" class="btn cancel-btn">Cancel</a>
+    </div>
+</div>
+
+</body>
+</html>

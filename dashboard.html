@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Comparison</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e0f7fa, #fff3e0);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: #1e293b;
+      color: white;
+      padding: 1.2rem 0;
+      text-align: center;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 30px;
+      margin-top: 0.5rem;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 18px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #facc15;
+    }
+
+    main {
+      padding: 3rem 1rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex: 1;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+      color: #1e40af;
+    }
+
+    form {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 2rem;
+    }
+
+    input[type="text"] {
+      padding: 0.7rem;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      width: 60%;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #1e40af;
+      box-shadow: 0 0 5px rgba(30, 64, 175, 0.3);
+    }
+
+    button {
+      background-color: #1e40af;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .product-section {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+
+    .product-section:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-section h2 {
+      margin-bottom: 1rem;
+      color: #1e40af;
+    }
+
+    .product-album {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 1rem;
+    }
+
+    .product-album img {
+      max-width: 120px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .product-album img:hover {
+      transform: scale(1.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 12px;
+      border: 1px solid #ddd;
+      text-align: center;
+    }
+
+    th {
+      background-color: #1e293b;
+      color: white;
+    }
+
+    td a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    td a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      background-color: #1e293b;
+      color: white;
+      text-align: center;
+      padding: 1rem;
+      font-size: 14px;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Search for Products to Compare</h1>
+    <form id="search-form">
+      <input type="text" id="search" name="search" placeholder="e.g., watch, phone">
+      <button type="submit">Compare</button>
+    </form>
+    <div id="comparison-container"></div>
+  </main>
+
+  <footer>
+    &copy; 2025 Price Comparison App. Built with ❤️ for smarter shopping.
+  </footer>
+
+  <div id="modal" class="modal" onclick="closeModal()">
+    <img id="modal-img" src="" alt="Full-size view">
+  </div>
+
+  <script>
+    const productData = {
+      "watch": {
+        platforms: [
+          { platform: "Amazon", price: "$99", delivery: "2 Days", ratings: "4.5/5", reviews: "300+" },
+          { platform: "Flipkart", price: "$95", delivery: "3 Days", ratings: "4.3/5", reviews: "200+" },
+          { platform: "Myntra", price: "$100", delivery: "2 Days", ratings: "4.4/5", reviews: "150+" }
+        ],
+        images: ["watch1.jpg", "watch2.jpg", "watch3.jpg"]
+      },
+      "phone": {
+        platforms: [
+          { platform: "Amazon", price: "$499", delivery: "2 Days", ratings: "4.6/5", reviews: "500+" },
+          { platform: "Flipkart", price: "$480", delivery: "1 Day", ratings: "4.7/5", reviews: "400+" }
+        ],
+        images: ["phone1.jpeg", "phone2.jpeg", "phone3.jpeg"]
+      }
+    };
+
+    document.getElementById('search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const searchValue = document.getElementById('search').value.trim().toLowerCase();
+      const products = searchValue.split(',').map(p => p.trim());
+      const container = document.getElementById('comparison-container');
+      container.innerHTML = '';
+
+      products.forEach(product => {
+        if (productData[product]) {
+          const info = productData[product];
+
+          const section = document.createElement('div');
+          section.className = 'product-section';
+          section.innerHTML = `<h2>Product: ${product.toUpperCase()}</h2>`;
+
+          const album = document.createElement('div');
+          album.className = 'product-album';
+          info.images.forEach(src => {
+            const img = document.createElement('img');
+            img.src = src;
+            img.alt = product;
+            img.onclick = () => openModal(src);
+            album.appendChild(img);
+          });
+
+          section.appendChild(album);
+
+          const table = document.createElement('table');
+          table.innerHTML = `
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Price</th>
+                <th>Delivery</th>
+                <th>Rating</th>
+                <th>Reviews</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${info.platforms.map(p => `
+                <tr>
+                  <td>${p.platform}</td>
+                  <td><a href="watch.html" target="_blank">${p.price}</a></td>
+                  <td>${p.delivery}</td>
+                  <td>${p.ratings}</td>
+                  <td>${p.reviews}</td>
+                </tr>`).join('')}
+            </tbody>
+          `;
+
+          section.appendChild(table);
+          container.appendChild(section);
+        } else {
+          alert(`No data found for product: ${product}`);
+        }
+      });
+    });
+
+    function openModal(src) {
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = src;
+      modal.style.display = 'flex';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

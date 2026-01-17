@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            flex: 1;
+        }
+
+        .product-image img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .product-details {
+            flex: 2;
+        }
+
+        .product-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .price {
+            font-size: 28px;
+            color: #b12704;
+            margin-bottom: 20px;
+        }
+
+        .features {
+            margin-bottom: 20px;
+        }
+
+        .features ul {
+            list-style-type: disc;
+            margin-left: 20px;
+        }
+
+        .add-to-cart {
+            display: inline-block;
+            background-color: #ffa41c;
+            color: white;
+            padding: 10px 20px;
+            font-size: 18px;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .add-to-cart:hover {
+            background-color: #ff8c00;
+        }
+    </style>
+</head>
+<body>
+
+<div id="products-container">
+    <!-- Product entries will be injected dynamically -->
+</div>
+
+<script>
+    // Data for multiple products
+    const products = [
+        {
+            image: "watch1.jpg",
+            title: "Timex",
+            price: "$99",
+            features: [
+                "Case: Stainless steel, titanium, or plastic"
+               
+            ],
+            buyNowLink: "address.html"
+        },
+        {
+            image: "watch2.jpg",
+            title: "Timex",
+            price: "$90",
+            features: [
+                "Case: Stainless steel, titanium, or plastic"
+                
+            ],
+            buyNowLink: "address.html"
+        },
+        {
+            image: "watch3.jpg",
+            title: "Timex",
+            price: "$100",
+            features: [
+                "Case: Stainless steel, titanium, or plastic"
+                
+            ],
+            buyNowLink: "address.html"
+        },
+        {
+            
+            image: "watch3.jpg",
+            title1: "Amazon",
+            title: "Timex",
+            price: "$110",
+            features: [
+                "Case: Stainless steel, titanium, or plastic"
+                
+            ],
+            buyNowLink: "address.html"
+        }
+    ];
+
+    // Reference to the container
+    const container = document.getElementById('products-container');
+
+    // Generate product cards dynamically
+    products.forEach(product => {
+        const productCard = `
+            <div class="container">
+                <!-- Product Image -->
+                <div class="product-image">
+                    <img src="${product.image}" alt="Product Image">
+                </div>
+
+                <!-- Product Details -->
+                <div class="product-details">
+                    <h1 class="product-title">${product.title}</h1>
+                    <p class="price">${product.price}</p>
+                    <div class="features">
+                        <h3>Features:</h3>
+                        <ul>
+                            ${product.features.map(feature => `<li>${feature}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <a href="${product.buyNowLink}" class="add-to-cart">Buy Now</a>
+                </div>
+            </div>
+        `;
+        container.innerHTML += productCard;
+     
+
+    });
+</script>
+
+</body>
+</html>
